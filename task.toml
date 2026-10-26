@@ -1,0 +1,45 @@
+schema_version = "1.4"
+artifacts = ["/app/pacing/engine.py"]
+
+[task]
+name = "afterquery/pacing-equilibrium-selection"
+version = "3.2.1"
+description = "Implement equilibrium selection for finite second-price pacing markets across budget scenarios and revenue/welfare objectives."
+authors = [{ name = "Yasharth Singh", email = "yasharthsingh1777@gmail.com" }]
+keywords = ["operations-research", "pacing-equilibrium", "second-price-auctions", "market-equilibrium", "mixed-integer-optimization"]
+
+[metadata]
+author_name = "Yasharth Singh"
+author_email = "yasharthsingh1777@gmail.com"
+author_organization = "LifeCare Alliance"
+author_profile = "https://www.linkedin.com/in/singhyasharth"
+conflicts_of_interest = "None"
+domain = "mathematical-sciences"
+field = "operations-research"
+subfield = "Second-price pacing equilibria and equilibrium-constrained optimization"
+category = "Science"
+subcategory = "Operations Research & Optimization"
+tags = ["auction-markets", "budget-pacing", "equilibrium-computation", "integer-optimization", "revenue-management"]
+expert_time_estimate_hours = 18
+relevant_experience = "Software engineering, Python, algorithmic problem solving, debugging, automated and regression testing, API validation, code review, technical documentation, and production-readiness evaluation."
+difficulty_explanation = "The task uses deterministic synthetic auction markets following the published second-price multiplicative pacing-equilibrium model. A solution must model fractional allocation, second-price payments, budgets, no-unnecessary-pacing complementarity, ties at the highest paced bid, and equilibrium selection under several revenue and paced-welfare objectives. The same valuation market must be solved under several budget scenarios. This is equilibrium-constrained optimization rather than ordinary allocation: changing a multiplier changes auction winners, second prices, budget tightness, and which multipliers are allowed to remain below one. Pacing equilibria are studied by operations-research and market-design researchers for budget management in online advertising, and general second-price pacing equilibrium computation is known to have fixed-point hardness."
+solution_explanation = "The reference encodes the published second-price pacing-equilibrium conditions as a mixed-integer linear model. Binary variables identify highest paced bidders, one excluded highest bidder for the second-price calculation, a bidder attaining the second price, and budget-tight buyers. Continuous variables carry pacing multipliers, per-good prices, highest bids, and bidder-good spend. Each scenario and objective weight is solved independently, then spend is converted to a fractional allocation and all requested equilibrium statistics are emitted."
+verification_explanation = "The separate no-network verifier reconstructs paced bids, second prices, market clearing, bidder support, budgets, no-unnecessary-pacing, revenue, paced welfare, and each weighted objective from the submitted witness. It compares only the recomputed objective with sealed optima. The authoring oracle uses a different ordered winner/runner-up disjunctive formulation from the reference. No run-to-run determinism requirement is imposed. Published tolerances are calibrated against observed reference residuals and independent-oracle objective disagreement."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 14400.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

@@ -1,0 +1,1 @@
+{"buyers":["a","b","c"],"goods":["g0","g1","g2","g3","g4","g5"],"objective_weights":[[1,0],[-1,0],[0,1],[-2,1]],"scenarios":[{"budgets":[10,25,20],"id":"public-base"},{"budgets":[12,23,21],"id":"public-shift"}],"values":[[8,10,4,13,16,5],[18,10,2,8,17,18],[9,7,1,9,9,7]]}
